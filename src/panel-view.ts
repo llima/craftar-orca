@@ -321,8 +321,8 @@ export function render(doc: Doc, root: HTMLElement, v: PanelView, a: Actions, di
 
   // ---- header: the logo, the workspace, the bell, Check again ----
   const header = root.appendChild(h('header'))
-  // The logo's three squares on its dark tile (assets/icon.svg, variant A2), drawn inline: Orca takes only
-  // named icons for the panel tab and the status bar item. Decorative: the title says "craftar".
+  // The logo's three squares on its dark tile (assets/icon.svg, variant A2), drawn inline in the logo's
+  // colours: Orca draws the panel tab's icon (the same squares, in the manifest) in one colour. Decorative: the title says "craftar".
   const logo = header.appendChild(s('svg', { viewBox: '0 0 64 64', class: 'logo', 'data-role': 'logo', 'aria-hidden': 'true', focusable: 'false' }))
   logo.appendChild(s('rect', { width: '64', height: '64', rx: '10', fill: '#0A0E13' }))
   logo.appendChild(s('rect', { x: '20.696', y: '7.124', width: '22.62', height: '22.62', rx: '3.393', fill: '#E7ECF1' }))

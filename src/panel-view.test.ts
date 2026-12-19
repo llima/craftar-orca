@@ -138,7 +138,7 @@ test('the probe report is drawn as text, line by line, and absent until the prob
 })
 
 // The user's ruling (2026-11-07): the logo's three squares beside "craftar" at the top of the panel, as an
-// inline SVG (Orca takes only named icons for the panel tab and the status bar item).
+// inline SVG in its own colours (Orca draws the panel tab's icon in one colour, and the status bar item by name).
 test('the header draws the logo as an inline SVG of three squares, decorative, beside the title', () => {
   const { root } = draw(modelView())
   const header = all(root).find((e) => e.tag === 'header')
