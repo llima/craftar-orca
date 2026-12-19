@@ -287,9 +287,10 @@ test('the probe opens its terminal in a workspace whose hostId is "local"', asyn
 })
 
 // The user's ruling (2026-11-07): the icon is drawn from the logo's three squares (A2) — the manifest's
-// `icon` (PNG, square, at least 128 px: Orca 1.4.250 refuses SVG) — and the panel tab and the status bar
-// item, which take only Orca's named icons, use `package` (ruled 2026-11-07, after `blocks` read as a broken logo).
-test('the plugin icon is a square PNG of at least 128 px, and the panel and the status bar use `package`', async () => {
+// `icon` (PNG, square, at least 128 px: Orca 1.4.250 refuses SVG) and, since 2026-12-19, the panel tab's icon,
+// SVG path data in the manifest that Orca draws in the side bar's own colour (Orca 1.4.274 and later; read in
+// 1.4.314). The status bar item takes only Orca's named icons and keeps `package`.
+test('the plugin icon is a square PNG of at least 128 px, the panel draws the three squares, and the status bar uses `package`', async () => {
   const manifest = JSON.parse(readFileSync(fileURLToPath(new URL('../orca-plugin.json', import.meta.url)), 'utf8'))
   assert.equal(manifest.icon, 'assets/icon.png')
   const png = readFileSync(fileURLToPath(new URL('../assets/icon.png', import.meta.url)))
@@ -299,7 +300,22 @@ test('the plugin icon is a square PNG of at least 128 px, and the panel and the 
   assert.equal(w, hgt)
   assert.ok(w >= 128)
   assert.ok(png.length <= 256 * 1024)
-  assert.ok(manifest.contributes.panels.every((p: { icon: string }) => p.icon === 'package'))
+  assert.equal(manifest.engines.orca, '>=1.4.274')
+  const [{ icon }] = manifest.contributes.panels as { icon: { path: string; mode: string } }[]
+  assert.equal(icon.mode, 'fill')
+  // The boxes of assets/icon.svg without its tile, in its proportions: 22 of the 24 units Orca draws in, 1 around.
+  const svg = readFileSync(fileURLToPath(new URL('../assets/icon.svg', import.meta.url)), 'utf8')
+  const boxes = [...svg.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="([\d.]+)"/g)].map((m) => m.slice(1).map(Number))
+  assert.equal(boxes.length, 3)
+  const left = Math.min(...boxes.map(([x]) => x))
+  const top = Math.min(...boxes.map(([, y]) => y))
+  const scale = 22 / (Math.max(...boxes.map(([x, , w]) => x + w)) - left)
+  const drawn = [...icon.path.matchAll(/M([\d.]+) ([\d.]+)h([\d.]+)a([\d.]+) /g)].map((m) => m.slice(1).map(Number))
+  assert.equal(drawn.length, 3)
+  const byPlace = (a: number[], b: number[]) => a[1] - b[1] || a[0] - b[0]
+  const want = boxes.map(([x, y, w, , r]) => [(x - left) * scale + 1, (y - top) * scale + 1, w * scale, r * scale]).sort(byPlace)
+  const got = drawn.map(([x, y, h, r]) => [x - r, y, h + 2 * r, r]).sort(byPlace)
+  got.forEach((box, n) => box.forEach((v, k) => assert.ok(Math.abs(v - want[n][k]) < 0.01, `box ${n}: ${box} is not ${want[n]}`)))
   assert.ok(manifest.contributes.statusBarItems.every((i: { icon: string }) => i.icon === 'package'))
   const h = host({ craftarPath: stubCraftar() })
   const worker = await mountWorker(main, { host: h, commands: ['craftar.probe', 'craftar.open'] })

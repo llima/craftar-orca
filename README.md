@@ -189,7 +189,7 @@ a click on the status bar item shows or hides the side bar.
 
 ## Install
 
-**You need** Orca **1.4.248** or later and your own `craftar`, installed apart (`npm install -g craftar`): **0.33.0** or later for the
+**You need** Orca **1.4.274** or later and your own `craftar`, installed apart (`npm install -g craftar`): **0.33.0** or later for the
 panel to read, **0.35.0** or later for **Update** (*Bring N from the Forge*; it uses the writing tools of `craftar mcp`). The plugin never installs or updates
 craftar, and never starts it through `npx`.
 
