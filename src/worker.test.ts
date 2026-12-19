@@ -310,12 +310,20 @@ test('the plugin icon is a square PNG of at least 128 px, the panel draws the th
   const left = Math.min(...boxes.map(([x]) => x))
   const top = Math.min(...boxes.map(([, y]) => y))
   const scale = 22 / (Math.max(...boxes.map(([x, , w]) => x + w)) - left)
-  const drawn = [...icon.path.matchAll(/M([\d.]+) ([\d.]+)h([\d.]+)a([\d.]+) /g)].map((m) => m.slice(1).map(Number))
-  assert.equal(drawn.length, 3)
-  const byPlace = (a: number[], b: number[]) => a[1] - b[1] || a[0] - b[0]
-  const want = boxes.map(([x, y, w, , r]) => [(x - left) * scale + 1, (y - top) * scale + 1, w * scale, r * scale]).sort(byPlace)
-  const got = drawn.map(([x, y, h, r]) => [x - r, y, h + 2 * r, r]).sort(byPlace)
-  got.forEach((box, n) => box.forEach((v, k) => assert.ok(Math.abs(v - want[n][k]) < 0.01, `box ${n}: ${box} is not ${want[n]}`)))
+  const round = (v: number) => Math.round(v * 100) / 100
+  // The whole path, not only where each box starts: a box cut short or a shape added over them would pass otherwise.
+  const want = [...boxes]
+    .sort((a, b) => a[1] - b[1] || a[0] - b[0])
+    .map(([x, y, w, h, rx]) => {
+      const r = round(rx * scale)
+      const a = round((w - 2 * rx) * scale)
+      const b = round((h - 2 * rx) * scale)
+      const start = `M${round((x - left + rx) * scale + 1)} ${round((y - top) * scale + 1)}`
+      const arc = `a${r} ${r} 0 0 1 `
+      return `${start}h${a}${arc}${r} ${r}v${b}${arc}-${r} ${r}h-${a}${arc}-${r} -${r}v-${b}${arc}${r} -${r}z`
+    })
+    .join('')
+  assert.equal(icon.path, want)
   assert.ok(manifest.contributes.statusBarItems.every((i: { icon: string }) => i.icon === 'package'))
   const h = host({ craftarPath: stubCraftar() })
   const worker = await mountWorker(main, { host: h, commands: ['craftar.probe', 'craftar.open'] })
