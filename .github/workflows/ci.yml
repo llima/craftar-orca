@@ -17,10 +17,10 @@ concurrency:
 env:
   # The Orca the gates run on: a published release of stablyai/orca, checked against the sha256 GitHub records for it.
   # Moving to a newer Orca changes these two lines together; release.yml reads them from here, in this exact form.
-  ORCA_VERSION: 1.4.253
-  ORCA_DEB_SHA256: 982fc25b1805dc8be66096b9a1ebcaf0b55eec3966b5c6ee606919797263d572
+  ORCA_VERSION: 1.4.314
+  ORCA_DEB_SHA256: 6c0e41ce0da1df644b36fe18aa942cfec2dd4a52d94d1834b20c93400f540f32
   # The Windows build of the same release, its NSIS installer, checked the same way; it moves with the two lines above.
-  ORCA_WIN_SHA256: 9eaec96978a4420210623334da27bd77c88afb61f7f59fcf7bc2a92c36258378
+  ORCA_WIN_SHA256: 243381ab3caa115ebe28a5279788dcb6c6e1b0093a29f5248bd1aa09f97fec9a
 
 jobs:
   plugin:
