@@ -929,10 +929,11 @@ test('a newer tag on the Forge notifies once per tag, from the periodic check on
     return { stdout: JSON.stringify(st), code: 0 }
   }
   const { s, h, worker } = await setup({ extra: { 'status --json': at('v1.3.0') }, results: { 'notifications.show': { delivered: true } } })
-  const tags = () => (h.callsOf('notifications.show') as { body?: string }[]).filter((n) => String(n.body).includes('newer tag'))
+  const tags = () => (h.callsOf('notifications.show') as { title?: string; body?: string }[]).filter((n) => String(n.body).includes('newer tag'))
   await worker.request('state.refresh')
   assert.equal(tags().length, 0, 'a focus read does not notify')
   await main.periodic()
+  assert.ok(tags().every((n) => n.title === 'Craftar Sync'))
   assert.deepEqual(tags().map((n) => n.body), ['Forge https://example.com/acme/forge.git has a newer tag v1.3.0 for web (it follows v1.2.0): set ref in craftar.yaml to move. Open the Craftar Sync panel.'])
   assert.match(worker.logs.filter((l) => l.includes('periodic check:')).at(-1) ?? '', /, 1 newer tag notification sent$/)
   await main.periodic()
@@ -940,6 +941,7 @@ test('a newer tag on the Forge notifies once per tag, from the periodic check on
   writeTable(String(s.env.CRAFTAR_STUB_TABLE), table({ 'status --json': at('v1.4.0') }))
   await main.periodic()
   assert.equal(tags().length, 2)
+  assert.ok(tags().every((n) => n.title === 'Craftar Sync'))
   assert.deepEqual(Object.values(h.data().storage['notified.newertag'] as Record<string, string>), ['v1.4.0'])
   // The ref moved past it: nothing to say, and the record goes.
   writeTable(String(s.env.CRAFTAR_STUB_TABLE), table({ 'status --json': at(null) }))

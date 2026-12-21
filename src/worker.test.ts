@@ -269,11 +269,12 @@ test('a second click while the probe runs opens no second terminal', async () =>
   await worker.deactivate()
 })
 
-test('the status bar tooltip says what a click does', async () => {
+test('the status bar tooltip says what a click does; the first text is the name', async () => {
   const h = host({ craftarPath: stubCraftar() })
   const worker = await mountWorker(main, { host: h, commands: ['craftar.probe', 'craftar.open'] })
-  const updates = h.callsOf('statusBar.update') as { tooltip?: string }[]
+  const updates = h.callsOf('statusBar.update') as { text?: string; tooltip?: string }[]
   assert.ok(updates.length > 0 && updates.every((u) => String(u.tooltip).endsWith(' · click: show or hide the Craftar Sync panel')))
+  assert.equal((updates[0] as { text: string }).text, 'Craftar Sync')
   await worker.deactivate()
 })
 

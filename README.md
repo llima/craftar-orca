@@ -34,9 +34,9 @@ you see, never a commit by the plugin itself; and **Discard** of a hand edit (sp
   again on each focus change and on Check again, after the read, so the switch never waits for it. The periodic check (every
   `intervalMinutes`) reads each craftar workspace on this machine in full, one after another, and is the only read that fetches a
   remote Forge, and only with `fetch` on.
-- **The status bar** reads `craftar: in sync`, `Forge moved · N`, `edited · N` (or both), `craftar: sync refused` (a declared
-  parameter with no value), `craftar: check failed` (`craftar status` exits 1 for another reason; its lines say which) or
-  `craftar: error`.
+- **The status bar** reads `Craftar Sync` when there is nothing to say yet or no craftar workspace is in focus, then
+  `craftar: in sync`, `Forge moved · N`, `edited · N` (or both), `craftar: sync refused` (a declared parameter with no value),
+  `craftar: check failed` (`craftar status` exits 1 for another reason; its lines say which) or `craftar: error`.
 - **The panel** (the layout approved on 2026-11-08) follows Orca's theme (it paints no background of its own and takes Orca's
   colours) and reads top to bottom: the sync diagram, as craftar.dev draws it: the Forge (where it is read from), `craftar sync`
   saying what comes down and what can go up, one card per surface craftar writes (each owner as craftar names it, its targets and
