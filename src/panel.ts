@@ -31,7 +31,7 @@ main.shell { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1f
 header { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 svg.logo { width: 20px; height: 20px; flex: none; }
 h1.title { margin: 0; display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: inherit; font-weight: inherit; }
-.brand { font-family: var(--mono); font-weight: 800; letter-spacing: -.04em; font-size: 14px; white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.brand { font-family: var(--mono); font-weight: 800; letter-spacing: -.04em; font-size: 14px; white-space: nowrap; flex: none; }
 .ws-name { font-family: var(--mono); font-size: 12px; color: var(--orca-muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 0 1000 auto; }
 .spacer { flex: 1; }
 /* The name is whole at Orca's narrowest side bar, and the workspace's name is in its own card below. */

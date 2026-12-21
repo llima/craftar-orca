@@ -153,7 +153,7 @@ test('the header draws the logo as an inline SVG of three squares, decorative, b
   assert.equal(all(header).some((e) => e.tag === 'image' || e.tag === 'img' || e.tag === 'use'), false)
 })
 
-test('the header names the plugin Craftar Sync, then the workspace; the name stays on one line and gives way last', () => {
+test('the header names the plugin Craftar Sync, then the workspace; the name stays on one line and only the workspace\'s name gives way', () => {
   const { root } = draw(modelView())
   const h1 = all(root).find((e) => e.tag === 'h1')
   assert.ok(h1)
@@ -161,12 +161,11 @@ test('the header names the plugin Craftar Sync, then the workspace; the name sta
   const style = readFileSync(fileURLToPath(new URL('./panel.ts', import.meta.url)), 'utf8')
   const brand = /^\.brand \{([^}]*)\}/m.exec(style)?.[1] ?? ''
   assert.match(brand, /white-space: nowrap;/)
-  assert.match(brand, /min-width: 0;/)
-  assert.match(brand, /text-overflow: ellipsis;/)
-  assert.doesNotMatch(brand, /flex: none;/)
+  assert.match(brand, /flex: none;/)
+  assert.doesNotMatch(brand, /text-overflow/)
   const wsName = /^\.ws-name \{([^}]*)\}/m.exec(style)?.[1] ?? ''
   assert.match(wsName, /flex: 0 1000 auto;/)
-  assert.match(style, /@media \(max-width: 259px\)/)
+  assert.match(style, /@media \(max-width: 259px\) { header { gap: 4px; padding: 10px 8px; } \.brand { font-size: 12px; } \.ws-name { display: none; } }/)
 })
 
 test('the Forge card says when the ref does not move: a tag by name, a commit in fixed words, nothing otherwise', () => {
