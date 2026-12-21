@@ -139,8 +139,8 @@ test('a periodic read whose pending set grew notifies once, with the Forge, the 
   await main.periodic()
   const shown = growth(h)
   assert.equal(shown.length, 1)
-  assert.equal(shown[0].title, 'craftar')
-  assert.equal(shown[0].body, 'Forge ../forge2 changed 1 file for web: update 1 file and add it to the commit? Open the craftar panel.')
+  assert.equal(shown[0].title, 'Craftar Sync')
+  assert.equal(shown[0].body, 'Forge ../forge2 changed 1 file for web: update 1 file and add it to the commit? Open the Craftar Sync panel.')
   await main.periodic()
   assert.equal(growth(h).length, 1, 'the same count again does not notify')
   const stored = h.data().storage['notified'] as Record<string, Record<string, unknown>>
@@ -382,7 +382,7 @@ test('with a tie not yet answered, the probe opens no terminal and says to pick 
   ]
   const { h, worker } = await setup({ rows, ctx: { branch: 'main', displayName: 'main' } })
   const report = String(await worker.command('craftar.probe'))
-  assert.match(report, /terminal: not opened, several workspaces match the focused one: pick it in the craftar panel/)
+  assert.match(report, /terminal: not opened, several workspaces match the focused one: pick it in the Craftar Sync panel/)
   assert.equal(h.callsOf('terminal.create').length, 0)
 })
 
@@ -933,7 +933,7 @@ test('a newer tag on the Forge notifies once per tag, from the periodic check on
   await worker.request('state.refresh')
   assert.equal(tags().length, 0, 'a focus read does not notify')
   await main.periodic()
-  assert.deepEqual(tags().map((n) => n.body), ['Forge https://example.com/acme/forge.git has a newer tag v1.3.0 for web (it follows v1.2.0): set ref in craftar.yaml to move. Open the craftar panel.'])
+  assert.deepEqual(tags().map((n) => n.body), ['Forge https://example.com/acme/forge.git has a newer tag v1.3.0 for web (it follows v1.2.0): set ref in craftar.yaml to move. Open the Craftar Sync panel.'])
   assert.match(worker.logs.filter((l) => l.includes('periodic check:')).at(-1) ?? '', /, 1 newer tag notification sent$/)
   await main.periodic()
   assert.equal(tags().length, 1, 'the same tag again does not notify')

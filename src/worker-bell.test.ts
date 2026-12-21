@@ -109,7 +109,7 @@ test('Validate runs the self-check again and the probe, shows no notification, a
   assert.equal(s.calls().filter((c) => c.argv[0] === 'doctor').length, doctors + 1)
   assert.equal(v.probe?.lines[0], 'self-check')
   assert.ok(v.probe?.lines.some((l) => l.startsWith('craftar probe')))
-  assert.equal(h.callsOf('notifications.show').filter((n) => (n as { title?: string }).title === 'craftar probe').length, 0)
+  assert.equal(h.callsOf('notifications.show').filter((n) => (n as { title?: string }).title === 'Craftar Sync probe').length, 0)
   assert.equal(h.callsOf('terminal.create').length, 1)
 })
 

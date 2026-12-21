@@ -101,7 +101,7 @@ test('the status bar: in sync, Forge moved, edited, both, refused, error and not
   assert.deepEqual(barFor(model({ status: onlyEdited })), { text: 'edited · 1', tone: 'warning' })
   assert.deepEqual(barFor(model({ status: { ...synced, unsetParams: [{ key: 'k', declaredBy: [], citedBy: [] }] } })), { text: 'craftar: sync refused', tone: 'danger' })
   assert.deepEqual(barFor('error'), { text: 'craftar: error', tone: 'danger' })
-  assert.deepEqual(barFor(null), { text: 'craftar', tone: 'neutral' })
+  assert.deepEqual(barFor(null), { text: 'Craftar Sync', tone: 'neutral' })
 })
 
 test('status exiting 1 with no unset parameter is a failed check, said as such, over any pending count', () => {

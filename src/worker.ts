@@ -42,7 +42,7 @@ const PROBE_COMMAND = 'echo craftar-probe'
 const PROBE_MARK = 'craftar-probe'
 // The status bar item shows or hides the right side bar, where the panel is (orca-plugin.json): Orca
 // 1.4.250 gives a plugin no way to open its own panel. Its tooltip says so. The probe is in the palette.
-const CLICK_HINT = ' · click: show or hide the craftar panel'
+const CLICK_HINT = ' · click: show or hide the Craftar Sync panel'
 const WATCHED_ENV = ['CRAFTAR_HOME', 'SSH_AUTH_SOCK', 'GIT_AUTHOR_NAME', 'GH_TOKEN'] as const
 
 interface Heartbeat {
@@ -108,7 +108,7 @@ async function terminalProbe(orca: OrcaWorkerApi): Promise<TerminalResult> {
   // `main` worktree is named `main`). Its own deduction only when no craftar workspace has the focus.
   const s = st
   if (s?.focus.kind === 'ask') {
-    return { outcome: 'terminal: not opened, several workspaces match the focused one: pick it in the craftar panel, then run the probe again', id: null, lines: [] }
+    return { outcome: 'terminal: not opened, several workspaces match the focused one: pick it in the Craftar Sync panel, then run the probe again', id: null, lines: [] }
   }
   const workspaceId = s?.focus.kind === 'one' ? s.focus.row.id : await focusedWorkspaceId(orca)
   if (!workspaceId) return { outcome: 'terminal: not opened, no single local workspace to open it in (focus one and run the probe again)', id: null, lines: [] }
@@ -192,7 +192,7 @@ export async function probe(orca: OrcaWorkerApi, startedAt: number, opts: { noti
   // From the palette the report is announced; from Validate the person is looking at the panel already.
   if (opts.notify !== false) {
     const shown = (await orca.host
-      .call('notifications.show', { title: 'craftar probe', body: `${summary.join(' · ')}. The full report is in the craftar panel.` })
+      .call('notifications.show', { title: 'Craftar Sync probe', body: `${summary.join(' · ')}. The full report is in the Craftar Sync panel.` })
       .catch((e) => {
         orca.log(failed('notification', e))
         return null
@@ -639,10 +639,10 @@ async function notifyGrowth(s: State, m: PanelModel, reason: Reason): Promise<vo
   }
   const files = now === 1 ? '1 file' : `${now} files`
   const forge = m.forge?.source ? `Forge ${m.forge.source}` : 'The Forge'
-  const body = `${forge} changed ${files} for ${m.name}: update ${files} and add ${now === 1 ? 'it' : 'them'} to the commit? Open the craftar panel.`
+  const body = `${forge} changed ${files} for ${m.name}: update ${files} and add ${now === 1 ? 'it' : 'them'} to the commit? Open the Craftar Sync panel.`
   let shown: { delivered?: unknown } | null | undefined
   try {
-    shown = (await s.orca.host.call('notifications.show', { title: 'craftar', body })) as { delivered?: unknown } | null
+    shown = (await s.orca.host.call('notifications.show', { title: 'Craftar Sync', body })) as { delivered?: unknown } | null
   } catch (e) {
     s.orca.log(failed('notification', e))
     return
@@ -698,9 +698,9 @@ async function notifyNewerTag(s: State, m: PanelModel, reason: Reason): Promise<
   seen[m.ws] = tag
   await s.orca.storage.set(NOTIFIED_TAG, seen).catch((e) => s.orca.log(failed('storage', e)))
   const forge = m.forge?.source ? `Forge ${m.forge.source}` : 'The Forge'
-  const body = `${forge} has a newer tag ${tag} for ${m.name} (it follows ${m.forge?.ref ?? 'an older tag'}): set ref in craftar.yaml to move. Open the craftar panel.`
+  const body = `${forge} has a newer tag ${tag} for ${m.name} (it follows ${m.forge?.ref ?? 'an older tag'}): set ref in craftar.yaml to move. Open the Craftar Sync panel.`
   try {
-    await s.orca.host.call('notifications.show', { title: 'craftar', body })
+    await s.orca.host.call('notifications.show', { title: 'Craftar Sync', body })
   } catch (e) {
     s.orca.log(failed('notification', e))
     return
@@ -755,7 +755,7 @@ async function notifyEdited(s: State, m: PanelModel): Promise<void> {
   const forge = m.forge?.source ? `Forge ${m.forge.source}` : 'the Forge'
   for (const p of fresh) {
     await s.orca.host
-      .call('notifications.show', { title: 'craftar', body: `${p} belongs to ${forge}: send the change to the Forge? Open the craftar panel.` })
+      .call('notifications.show', { title: 'Craftar Sync', body: `${p} belongs to ${forge}: send the change to the Forge? Open the Craftar Sync panel.` })
       .catch((e) => s.orca.log(failed('notification', e)))
   }
 }
@@ -1565,7 +1565,7 @@ function consentSteps(ws: string, craftar: Craftar, home: string, why: string | 
     `Run your craftar (${craftar.bin}) with its mcp allow-writes command, giving this workspace's folder as --workspace: ${ws}`,
     ...(home.trim() !== '' ? [`Set CRAFTAR_HOME to ${home.trim()} for it first, as the plugin's craftarHome setting does.`] : []),
     'Read what it will allow and answer its question yourself.',
-    'Then click Bring again in the craftar panel.',
+    'Then click Bring again in the Craftar Sync panel.',
   ]
 }
 
@@ -1614,7 +1614,7 @@ export default function activate(orca: OrcaWorkerApi): void {
   }
   st = s
   orca.host
-    .call('statusBar.update', { id: ITEM, text: 'craftar', tooltip: `craftar: reading${CLICK_HINT}`, icon: 'package' })
+    .call('statusBar.update', { id: ITEM, text: 'Craftar Sync', tooltip: `craftar: reading${CLICK_HINT}`, icon: 'package' })
     .catch((e) => orca.log(failed('status bar', e)))
   firstBeat = tick()
   timer = setInterval(() => void tick(), HEARTBEAT_MS)
