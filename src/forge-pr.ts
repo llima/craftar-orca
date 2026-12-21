@@ -44,7 +44,7 @@ export function titleFault(title: string): string | null {
 export function prBody(r: { outcome: string; promoted: string; written: { path: string; action: string }[]; others: number; workspaceName: string }): string {
   const files = r.written.map((w) => `${w.path} (${w.action})`).join(', ')
   const others = r.others === 0 ? 'no other registered workspace sees it' : `${r.others} other registered workspace${r.others === 1 ? '' : 's'} see it on their next sync`
-  return `Sent from the workspace ${r.workspaceName} with craftar drift promote (the craftar plugin for Orca). Outcome: ${r.outcome}, ${r.promoted}. Files: ${files}. After it: ${others}.`
+  return `Sent from the workspace ${r.workspaceName} with craftar drift promote (the Craftar Sync plugin for Orca). Outcome: ${r.outcome}, ${r.promoted}. Files: ${files}. After it: ${others}.`
 }
 
 /** Send all (the user's design A of 2026-11-08): the branch for several files, `craftar-<profile>-<n>-changes`. */
@@ -64,7 +64,7 @@ const BODY_MAX = 1500
 export function prBodyAll(sent: { outcome: string; promoted: string; written: { path: string; action: string }[] }[], others: number, workspaceName: string): string {
   if (sent.length === 1) return prBody({ ...sent[0], others, workspaceName })
   const after = others === 0 ? 'no other registered workspace sees them' : `${others} other registered workspace${others === 1 ? '' : 's'} see them on their next sync`
-  const head = `Sent from the workspace ${workspaceName} with craftar drift promote (the craftar plugin for Orca), ${sent.length} changes:`
+  const head = `Sent from the workspace ${workspaceName} with craftar drift promote (the Craftar Sync plugin for Orca), ${sent.length} changes:`
   const tail = `After them: ${after}.`
   const items = sent.map((x) => `${x.outcome}, ${x.promoted} (${x.written.map((w) => `${w.path} ${w.action}`).join(', ')})`)
   let kept = items.length

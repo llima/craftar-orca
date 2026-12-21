@@ -134,7 +134,7 @@ export function buildModel(i: ModelInput): PanelModel {
 export type Tone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger'
 
 export function barFor(m: PanelModel | 'error' | null): { text: string; tone: Tone } {
-  if (m === null) return { text: 'craftar', tone: 'neutral' }
+  if (m === null) return { text: 'Craftar Sync', tone: 'neutral' }
   if (m === 'error') return { text: 'craftar: error', tone: 'danger' }
   if (m.refused) return { text: 'craftar: sync refused', tone: 'danger' }
   if (m.checkFailed) return { text: 'craftar: check failed', tone: 'danger' }

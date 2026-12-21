@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { afterEach, beforeEach, mockHost, mountWorker } from 'orca/testing'
-import { chmodSync, copyFileSync, mkdirSync, readFileSync } from 'node:fs'
+import { chmodSync, copyFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { removeTempDirs, tempDir } from '../test-support/tmp'
@@ -192,10 +192,10 @@ test('the probe shows one notification with the outcome and no terminal line', a
   await worker.command('craftar.probe')
   const shown = h.callsOf('notifications.show') as { title: string; body?: string }[]
   assert.equal(shown.length, 1)
-  assert.equal(shown[0].title, 'craftar probe')
+  assert.equal(shown[0].title, 'Craftar Sync probe')
   assert.match(String(shown[0].body), /craftar found/)
   assert.match(String(shown[0].body), /terminal: craftar-probe seen/)
-  assert.match(String(shown[0].body), /craftar panel/)
+  assert.match(String(shown[0].body), /Craftar Sync panel/)
   assert.equal(String(shown[0].body).includes(marker), false)
   assert.equal(String(shown[0].body).includes('/tmp/'), false)
   assert.equal(String(shown[0].body).includes('t1'), false)
@@ -269,11 +269,12 @@ test('a second click while the probe runs opens no second terminal', async () =>
   await worker.deactivate()
 })
 
-test('the status bar tooltip says what a click does', async () => {
+test('the status bar tooltip says what a click does; the first text is the name', async () => {
   const h = host({ craftarPath: stubCraftar() })
   const worker = await mountWorker(main, { host: h, commands: ['craftar.probe', 'craftar.open'] })
-  const updates = h.callsOf('statusBar.update') as { tooltip?: string }[]
-  assert.ok(updates.length > 0 && updates.every((u) => String(u.tooltip).endsWith(' · click: show or hide the craftar panel')))
+  const updates = h.callsOf('statusBar.update') as { text?: string; tooltip?: string }[]
+  assert.ok(updates.length > 0 && updates.every((u) => String(u.tooltip).endsWith(' · click: show or hide the Craftar Sync panel')))
+  assert.equal((updates[0] as { text: string }).text, 'Craftar Sync')
   await worker.deactivate()
 })
 
@@ -331,4 +332,30 @@ test('the plugin icon is a square PNG of at least 128 px, the panel draws the th
   const updates = h.callsOf('statusBar.update') as { icon?: string }[]
   assert.ok(updates.length > 0 && updates.every((u) => u.icon === 'package'))
   await worker.deactivate()
+})
+
+test('the panel is titled Craftar Sync and keeps its id', () => {
+  const manifest = JSON.parse(readFileSync(fileURLToPath(new URL('../orca-plugin.json', import.meta.url)), 'utf8'))
+  assert.deepEqual(manifest.contributes.panels.map((p: { id: string; title: string }) => [p.id, p.title]), [['craftar', 'Craftar Sync']])
+})
+
+test('the plugin is named Craftar Sync where Orca shows its name; its ids stay', () => {
+  const manifest = JSON.parse(readFileSync(fileURLToPath(new URL('../orca-plugin.json', import.meta.url)), 'utf8'))
+  assert.equal(manifest.id, 'craftar')
+  assert.equal(manifest.name, 'Craftar Sync')
+  assert.deepEqual(manifest.contributes.commands, [
+    { id: 'craftar.open', title: 'Craftar Sync: show or hide the panel' },
+    { id: 'craftar.probe', title: 'Craftar Sync: run the probe (measures what the plugin needs from Orca)' },
+  ])
+  assert.deepEqual(manifest.contributes.statusBarItems, [
+    { id: 'craftar', text: 'Craftar Sync', icon: 'package', tooltip: 'craftar: reading · click: show or hide the Craftar Sync panel', command: 'craftar.open' },
+  ])
+  assert.deepEqual(manifest.contributes.settings.map((s: { key: string }) => s.key), ['craftarPath', 'craftarHome', 'intervalMinutes', 'fetch'])
+})
+
+test('no text the plugin shows still calls its panel "craftar panel"', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url))
+  const files = ['orca-plugin.json', 'README.md', ...readdirSync(join(root, 'src')).filter((n) => n.endsWith('.ts') && !n.endsWith('.test.ts')).map((n) => join('src', n))]
+  assert.ok(files.length > 10)
+  assert.deepEqual(files.filter((f) => /craftar panel|craftar tab|craftar plugin for Orca/.test(readFileSync(join(root, f), 'utf8'))), [])
 })

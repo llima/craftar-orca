@@ -31,9 +31,11 @@ main.shell { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1f
 header { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 svg.logo { width: 20px; height: 20px; flex: none; }
 h1.title { margin: 0; display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: inherit; font-weight: inherit; }
-.brand { font-family: var(--mono); font-weight: 800; letter-spacing: -.04em; font-size: 14px; }
-.ws-name { font-family: var(--mono); font-size: 12px; color: var(--orca-muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.brand { font-family: var(--mono); font-weight: 800; letter-spacing: -.04em; font-size: 14px; white-space: nowrap; flex: none; }
+.ws-name { font-family: var(--mono); font-size: 12px; color: var(--orca-muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 0 1000 auto; }
 .spacer { flex: 1; }
+/* The name is whole at Orca's narrowest side bar, and the workspace's name is in its own card below. */
+@media (max-width: 259px) { header { gap: 4px; padding: 10px 8px; } .brand { font-size: 12px; } .ws-name { display: none; } }
 .icon-btn { position: relative; width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--line); background: var(--orca-secondary); color: var(--orca-secondary-foreground); padding: 0; }
 .icon-btn:hover { background: var(--orca-accent); }
 .icon-btn.on, .icon-btn[aria-expanded='true'] { background: var(--orca-accent); border-color: var(--orca-ring, var(--steel)); }

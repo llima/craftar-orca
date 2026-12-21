@@ -97,7 +97,7 @@ test('the branch and title for several files, and a body over several sends: one
   const one = { outcome: 'variant', promoted: 'rule/x--acme-web', written: [{ path: 'ingredients/rules/x--acme-web/rule.md', action: 'created' }] }
   assert.equal(prBodyAll([one], 0, 'web'), prBody({ ...one, others: 0, workspaceName: 'web' }), 'one send keeps the single body')
   const two = prBodyAll([one, { ...one, promoted: 'rule/y--acme-web' }], 2, 'web')
-  assert.match(two, /^Sent from the workspace web with craftar drift promote \(the craftar plugin for Orca\), 2 changes: variant, rule\/x--acme-web \(ingredients\/rules\/x--acme-web\/rule\.md created\); variant, rule\/y--acme-web /)
+  assert.match(two, /^Sent from the workspace web with craftar drift promote \(the Craftar Sync plugin for Orca\), 2 changes: variant, rule\/x--acme-web \(ingredients\/rules\/x--acme-web\/rule\.md created\); variant, rule\/y--acme-web /)
   assert.match(two, /After them: 2 other registered workspaces see them on their next sync\.$/)
   assert.doesNotMatch(two, /\n/)
   const many = Array.from({ length: 60 }, (_, i) => ({ ...one, promoted: `rule/x${i}--acme-web`, written: [{ path: `ingredients/rules/x${i}--acme-web/rule.md`, action: 'created' }] }))

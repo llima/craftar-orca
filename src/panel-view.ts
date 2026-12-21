@@ -322,14 +322,14 @@ export function render(doc: Doc, root: HTMLElement, v: PanelView, a: Actions, di
   // ---- header: the logo, the workspace, the bell, Check again ----
   const header = root.appendChild(h('header'))
   // The logo's three squares on its dark tile (assets/icon.svg, variant A2), drawn inline in the logo's
-  // colours: Orca draws the panel tab's icon (the same squares, in the manifest) in one colour. Decorative: the title says "craftar".
+  // colours: Orca draws the panel tab's icon (the same squares, in the manifest) in one colour. Decorative: the title says "Craftar Sync".
   const logo = header.appendChild(s('svg', { viewBox: '0 0 64 64', class: 'logo', 'data-role': 'logo', 'aria-hidden': 'true', focusable: 'false' }))
   logo.appendChild(s('rect', { width: '64', height: '64', rx: '10', fill: '#0A0E13' }))
   logo.appendChild(s('rect', { x: '20.696', y: '7.124', width: '22.62', height: '22.62', rx: '3.393', fill: '#E7ECF1' }))
   logo.appendChild(s('rect', { x: '7.124', y: '34.268', width: '22.62', height: '22.62', rx: '3.393', fill: '#E9915A' }))
   logo.appendChild(s('rect', { x: '34.268', y: '34.268', width: '22.62', height: '22.62', rx: '3.393', fill: '#7FB4D6' }))
   const h1 = header.appendChild(h('h1', { class: 'title' }))
-  h1.appendChild(t('span', 'craftar', { class: 'brand' }))
+  h1.appendChild(t('span', 'Craftar Sync', { class: 'brand' }))
   if (m) h1.appendChild(t('span', m.name, { class: 'ws-name' }))
   header.appendChild(h('span', { class: 'spacer' }))
   // Item 8: craftar's warnings and errors behind a bell; opened at once when craftar reports an error. A cached copy
