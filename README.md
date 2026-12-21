@@ -1,4 +1,4 @@
-# craftar for Orca
+# Craftar Sync for Orca
 
 > **Approving this plugin grants it full Node on your machine**: it is a `trusted-worker` plugin, so its worker runs with your
 > user account's access, plus the Orca capabilities it lists (`orca-ide plugin inspect` shows them). `drift promote`, `drift discard`, `git` and `gh` are
@@ -70,7 +70,7 @@ you see, never a commit by the plugin itself; and **Discard** of a hand edit (sp
   writes the Forge's working tree behind git's gate and never commits; a refusal is shown in its words: after a refused dry run the panel returns to the workspace and the file stays "kept here", with craftar's words and no Send (and, when they say the file comes from the Forge's shared base, one plain line: only the Forge's maintainers change it there; a pull request to the Forge, or Discard), until you save it again or click Check again (a different craftar version clears it too). A Forge given as a git URL
   needs a local clone of it: the panel asks for its folder once per workspace, in its footer toolbar above the Send button, and keeps only that path (`--forge <dir>`); a Forge on
   this machine needs nothing. One notification per file you newly edit by hand that craftar can carry: "<file> belongs to Forge <x>:
-  send the change to the Forge? Open the craftar panel."
+  send the change to the Forge? Open the Craftar Sync panel."
 - **A PR in the Forge** (S3b), after *Write to the Forge*: *Prepare the PR* opens a terminal "craftar forge PR: prepare" that runs
   `git var GIT_AUTHOR_IDENT` and reads the Forge's branch (it writes nothing), and the preview shows that identity (the one git uses
   in this workspace's terminals), the branch to create (built from `[a-z0-9-]`, editable), the commit subject and PR title (one line,
@@ -112,7 +112,7 @@ you see, never a commit by the plugin itself; and **Discard** of a hand edit (sp
   so the hook takes the focused workspace instead; each save writes one line to the plugin log, yes/no words only: whether the
   workspace was listed, the file inside it, focused and recorded in the lock, never the path or the text.
 - **The periodic check notifies** once when the files coming from the Forge grow, for a workspace Update can run on: "Forge <name> changed N files for <workspace>:
-  update N files and add them to the commit? Open the craftar panel." Names and counts only (an Orca notification takes no click).
+  update N files and add them to the commit? Open the Craftar Sync panel." Names and counts only (an Orca notification takes no click).
   Each check writes one line to the plugin log, counts and fixed words only: the workspaces read, and when there are any, the reads
   that failed and the workspaces a running Discard held; how many have files to bring, and of those how many Update cannot run on (a
   failed fetch, fetch off, a refused sync, an older craftar) and how many were already notified at that count; then the
@@ -127,7 +127,7 @@ you see, never a commit by the plugin itself; and **Discard** of a hand edit (sp
   the card says it in place of that line: "newer tag on the Forge: <tag> (ref is <ref>). Set ref in craftar.yaml to move.", with ", as
   of the last fetch <time>" on a cached copy, and an **Open craftar.yaml** button that opens the file in an Orca editor tab (the plugin
   writes nothing; you edit the ref, and the save is read as any other). The periodic check notifies once per new tag per workspace:
-  "Forge <name> has a newer tag <tag> for <workspace> (it follows <ref>): set ref in craftar.yaml to move. Open the craftar panel."
+  "Forge <name> has a newer tag <tag> for <workspace> (it follows <ref>): set ref in craftar.yaml to move. Open the Craftar Sync panel."
   (storage keeps the last tag notified per workspace path). With an older craftar the key is absent and nothing of this shows.
 - **Bring** (the toolbar's *Bring N from the Forge*, the update) is offered when files are pending, craftar neither refuses the sync nor fails its check, craftar is **0.35.0** or later,
   and, for a remote Forge, the last periodic check fetched it (a focus read is offline and changes nothing here; with **Fetch a
@@ -153,14 +153,14 @@ you see, never a commit by the plugin itself; and **Discard** of a hand edit (sp
   one when it is gone), and when Orca's CLI cannot, the panel says the terminal is in the background. The plugin never types into a terminal; with cmd or a shell the probe does not
   recognise, it opens none and lists the steps in words.
 
-**Clicking the craftar item in the status bar** shows or hides Orca's right side bar, where the craftar panel is. It cannot also
-select the craftar tab: Orca 1.4.250 gives a plugin no way to open or select its own panel (a status bar item runs a command, and
-`commands.run` only toggles the side bars), so it stays this way until Orca offers that action. The palette command `craftar: show
-or hide the craftar panel` does the same.
+**Clicking the plugin's status bar item** shows or hides Orca's right side bar, where the Craftar Sync panel is. It cannot also
+select the Craftar Sync tab: Orca 1.4.250 gives a plugin no way to open or select its own panel (a status bar item runs a command, and
+`commands.run` only toggles the side bars), so it stays this way until Orca offers that action. The palette command `Craftar Sync: show
+or hide the panel` does the same.
 
-The probe runs from *Validate* in the panel, or from `craftar: run the probe` (S0) in the palette (Orca's default Ctrl+Shift+J on Linux, typing `craftar`), and opens its
+The probe runs from *Validate* in the panel, or from `Craftar Sync: run the probe` (S0) in the palette (Orca's default Ctrl+Shift+J on Linux, typing `craftar`), and opens its
 terminal in the workspace Orca has active (asked of `orca-ide worktree ps --json`, as the focus is): it says which `craftar` it found and which environment variables the worker has (present or absent,
-never a value), and opens a terminal named "craftar probe" running `echo craftar-probe`. Its report appears in the **craftar panel**,
+never a value), and opens a terminal named "craftar probe" running `echo craftar-probe`. Its report appears in the **Craftar Sync panel**,
 the terminal's last lines included (your prompt, so possibly your host name, user name and directory, shown there only). From the palette, a
 notification gives the outcome (craftar found and its version, the terminal's result) and points at the panel; the plugin's log gets
 the same outcome lines, never craftar's path or a line of the terminal.
@@ -204,7 +204,7 @@ the Orca host's own credentials and never prompts; a repository it cannot read f
 --help`, Orca 1.4.254).
 
 The first run (measured with `--json`) writes nothing and exits 3 with `approval_required`: Orca lists what it grants (a `trusted-worker` and the seven
-capabilities below, each in its own words), what the plugin adds (the craftar panel, its two commands, the `workspace.changed` event,
+capabilities below, each in its own words), what the plugin adds (its panel, its two commands, the `workspace.changed` event,
 the `editor.save.before` hook, the status bar item), `Source: github.com/llima/craftar-orca (v0.1.0) at commit 0a1c9a0b7a92`,
 `Publisher: llima`, the warning that the plugin is not from Orca and Orca has not checked the repository, and a fingerprint. Read it,
 then run it again with `--approve <fingerprint>`: Orca prints `Installed llima.craftar 0.1.0` and the plugin runs under the key
@@ -236,7 +236,7 @@ grant a `trusted-worker` (its worker runs with your user account's access; see t
 (`orca-ide plugin inspect <dir>` shows them). New access asks again; for a development folder, a code edit does not (above).
 
 **After it loads**, set *craftar binary* in the plugin's settings when Orca was started from a dock or a menu (a short `PATH`), and
-open the right side bar and select the craftar tab (the status bar item *craftar* shows or hides the side bar).
+open the right side bar and select the Craftar Sync tab (the plugin's status bar item shows or hides the side bar).
 
 ## Windows (S4): coded, not run on Windows
 
@@ -291,7 +291,7 @@ and stylesheet (`src/panel.ts`) on synthetic `acme` data, with Orca's dark theme
 built in lists client workspaces, so no `plugin shot` is taken): a throwaway test calls `render` with `buildModel` over the fixtures in
 `test-support/fixtures/` (an `acme-portal` workspace on `git.acme.example`) and writes each panel state's HTML with the panel's `STYLE`.
 Around those panels, a hand-written page adds the rest, in the same headless pass (`google-chrome --headless --screenshot`): on the
-cover, the icon, "craftar", one sentence, five pills, the two panels (the front one straight, the back one tilted 3 degrees, partly
+cover, the icon, "Craftar Sync", one sentence, five pills, the two panels (the front one straight, the back one tilted 3 degrees, partly
 behind it and cut by the image's bottom edge, no shadow) and a warm glow, on a dark background that runs edge to edge with no frame
 of its own (Orca draws its own rounded frame around the cover), taken at device scale 2 (`--force-device-scale-factor=2`, so
 3200x2000) so the tilted edges and the text stay sharp; on each screenshot (1280x800), a title and a sentence beside one panel. That
