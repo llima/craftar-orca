@@ -137,7 +137,7 @@ test('the probe report is drawn as text, line by line, and absent until the prob
   assert.equal(all(root).some((e) => e.tag === 'img'), false)
 })
 
-// The user's ruling (2026-11-07): the logo's three squares beside "craftar" at the top of the panel, as an
+// The user's ruling (2026-11-07): the logo's three squares beside the title at the top of the panel, as an
 // inline SVG in its own colours (Orca draws the panel tab's icon in one colour, and the status bar item by name).
 test('the header draws the logo as an inline SVG of three squares, decorative, beside the title', () => {
   const { root } = draw(modelView())
@@ -151,6 +151,17 @@ test('the header draws the logo as an inline SVG of three squares, decorative, b
   // The dark tile first, as in the plugin icon (A2), so the light square reads on a light theme too.
   assert.deepEqual(fills, ['#0A0E13', '#E7ECF1', '#E9915A', '#7FB4D6'])
   assert.equal(all(header).some((e) => e.tag === 'image' || e.tag === 'img' || e.tag === 'use'), false)
+})
+
+test('the header names the plugin Craftar Sync, then the workspace; the name never wraps or shrinks', () => {
+  const { root } = draw(modelView())
+  const h1 = all(root).find((e) => e.tag === 'h1')
+  assert.ok(h1)
+  assert.deepEqual(h1.children.map((e) => [e.attrs.class, e.textContent]), [['brand', 'Craftar Sync'], ['ws-name', 'web']])
+  const style = readFileSync(fileURLToPath(new URL('./panel.ts', import.meta.url)), 'utf8')
+  const brand = /^\.brand \{([^}]*)\}/m.exec(style)?.[1] ?? ''
+  assert.match(brand, /white-space: nowrap;/)
+  assert.match(brand, /flex: none;/)
 })
 
 test('the Forge card says when the ref does not move: a tag by name, a commit in fixed words, nothing otherwise', () => {

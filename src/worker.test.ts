@@ -332,3 +332,8 @@ test('the plugin icon is a square PNG of at least 128 px, the panel draws the th
   assert.ok(updates.length > 0 && updates.every((u) => u.icon === 'package'))
   await worker.deactivate()
 })
+
+test('the panel is titled Craftar Sync and keeps its id', () => {
+  const manifest = JSON.parse(readFileSync(fileURLToPath(new URL('../orca-plugin.json', import.meta.url)), 'utf8'))
+  assert.deepEqual(manifest.contributes.panels.map((p: { id: string; title: string }) => [p.id, p.title]), [['craftar', 'Craftar Sync']])
+})

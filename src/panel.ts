@@ -31,7 +31,7 @@ main.shell { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1f
 header { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 svg.logo { width: 20px; height: 20px; flex: none; }
 h1.title { margin: 0; display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: inherit; font-weight: inherit; }
-.brand { font-family: var(--mono); font-weight: 800; letter-spacing: -.04em; font-size: 14px; }
+.brand { font-family: var(--mono); font-weight: 800; letter-spacing: -.04em; font-size: 14px; white-space: nowrap; flex: none; }
 .ws-name { font-family: var(--mono); font-size: 12px; color: var(--orca-muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .spacer { flex: 1; }
 .icon-btn { position: relative; width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--line); background: var(--orca-secondary); color: var(--orca-secondary-foreground); padding: 0; }
