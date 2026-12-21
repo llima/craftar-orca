@@ -358,4 +358,5 @@ test('no text the plugin shows still calls its panel "craftar panel"', () => {
   const files = ['orca-plugin.json', 'README.md', ...readdirSync(join(root, 'src')).filter((n) => n.endsWith('.ts') && !n.endsWith('.test.ts')).map((n) => join('src', n))]
   assert.ok(files.length > 10)
   assert.deepEqual(files.filter((f) => /craftar panel|craftar tab|craftar plugin for Orca/.test(readFileSync(join(root, f), 'utf8'))), [])
+  assert.equal(readFileSync(join(root, 'README.md'), 'utf8').split('\n')[0], '# Craftar Sync')
 })
