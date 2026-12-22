@@ -194,6 +194,15 @@ test('the outer padding is Craftar Graph\'s: 12px at the sides, 24px from 520px 
   for (const selector of ['header', '.pop', '.body', 'footer.toolbar', '.status-line']) assert.ok(src.indexOf(`\n${selector} {`) < wide.index, `${selector} comes after the wide rule`)
 })
 
+test('at the narrowest side bar a file row\'s gaps are smaller, so its buttons do not make the body scroll sideways', () => {
+  const src = readFileSync(fileURLToPath(new URL('./panel.ts', import.meta.url)), 'utf8')
+  const rule = '\n@media (max-width: 259px) { .files li, .files .acts { gap: 4px; } }\n'
+  assert.ok(src.includes(rule))
+  // Same specificity as the two rules it narrows, so it comes after both.
+  assert.ok(src.indexOf('\n.files li {') < src.indexOf(rule))
+  assert.ok(src.indexOf('\n.files .acts {') < src.indexOf(rule))
+})
+
 test('the Forge card says when the ref does not move: a tag by name, a commit in fixed words, nothing otherwise', () => {
   const at = (pinned: 'tag' | 'commit' | null, ref: string | null) => {
     const v = modelView()

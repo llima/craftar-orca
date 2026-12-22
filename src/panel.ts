@@ -178,6 +178,7 @@ input[type='text'] { width: 100%; font: 12px var(--mono); padding: 6px 8px; bord
 .files li .row-diff { width: 22px; height: 22px; }
 .files li .row-diff svg { width: 12px; height: 12px; }
 .files li:hover { background: var(--orca-accent); }
+@media (max-width: 259px) { .files li, .files .acts { gap: 4px; } }
 .file { display: grid; grid-template-columns: 12px 16px minmax(0, 1fr); align-items: center; gap: 7px; width: 100%; min-width: 0; text-align: left; background: none; border: 0; color: inherit; padding: 6px 0 6px 9px; }
 .arrow { font: 600 12px/1 var(--mono); text-align: center; }
 .arrow.down { color: var(--steel); }
