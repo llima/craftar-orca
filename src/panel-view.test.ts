@@ -165,7 +165,33 @@ test('the header names the plugin Craftar Sync, then the workspace; the name sta
   assert.doesNotMatch(brand, /text-overflow/)
   const wsName = /^\.ws-name \{([^}]*)\}/m.exec(style)?.[1] ?? ''
   assert.match(wsName, /flex: 0 1000 auto;/)
-  assert.match(style, /@media \(max-width: 259px\) { header { gap: 4px; padding: 10px 8px; } \.brand { font-size: 12px; } \.ws-name { display: none; } }/)
+  assert.ok(style.includes('@media (max-width: 259px) { header { gap: 4px; } header .spacer { display: none; } h1.title { flex: 1; } .brand { font-size: 12px; } .ws-name { display: none; } }'))
+})
+
+test('the outer padding is Craftar Graph\'s: 12px at the sides, 24px from 520px on, and the scroll bar\'s room is kept', () => {
+  const src = readFileSync(fileURLToPath(new URL('./panel.ts', import.meta.url)), 'utf8')
+  const base = (selector: string): string => {
+    const line = src.split('\n').find((l) => l.startsWith(`${selector} {`))
+    assert.ok(line, `no base rule for ${selector}`)
+    return line
+  }
+  assert.match(base('header'), /[ ;]gap: 8px;.* padding: 10px 12px;/)
+  assert.match(base('.body'), / scrollbar-gutter: stable; scrollbar-width: thin; padding: 12px 2px 12px 12px;/)
+  assert.match(base('footer.toolbar'), / padding: 9px 12px;/)
+  assert.match(base('.status-line'), / padding: 7px 12px;/)
+  // The narrow rule changes the header's gaps and the name's size, never the padding.
+  const narrow = src.split('\n').find((l) => l.startsWith('@media (max-width: 259px)'))
+  assert.ok(narrow)
+  assert.doesNotMatch(narrow, /padding/)
+  const wide = /^@media \(min-width: 520px\) \{\n([\s\S]*?)\n\}/m.exec(src)
+  assert.ok(wide, 'no rule for a wide panel')
+  assert.deepEqual(wide[1].split('\n').map((l) => l.trim()), [
+    'header, footer.toolbar, .status-line { padding-inline: 24px; }',
+    '.body { padding-inline: 24px 13px; }',
+    '.pop { right: 22px; }',
+  ])
+  // Same specificity as the base rules, so it only wins when it comes after every one of them.
+  for (const selector of ['header', '.pop', '.body', 'footer.toolbar', '.status-line']) assert.ok(src.indexOf(`\n${selector} {`) < wide.index, `${selector} comes after the wide rule`)
 })
 
 test('the Forge card says when the ref does not move: a tag by name, a commit in fixed words, nothing otherwise', () => {

@@ -35,7 +35,7 @@ h1.title { margin: 0; display: flex; align-items: baseline; gap: 8px; min-width:
 .ws-name { font-family: var(--mono); font-size: 12px; color: var(--orca-muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 0 1000 auto; }
 .spacer { flex: 1; }
 /* The name is whole at Orca's narrowest side bar, and the workspace's name is in its own card below. */
-@media (max-width: 259px) { header { gap: 4px; padding: 10px 8px; } .brand { font-size: 12px; } .ws-name { display: none; } }
+@media (max-width: 259px) { header { gap: 4px; } header .spacer { display: none; } h1.title { flex: 1; } .brand { font-size: 12px; } .ws-name { display: none; } }
 .icon-btn { position: relative; width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--line); background: var(--orca-secondary); color: var(--orca-secondary-foreground); padding: 0; }
 .icon-btn:hover { background: var(--orca-accent); }
 .icon-btn.on, .icon-btn[aria-expanded='true'] { background: var(--orca-accent); border-color: var(--orca-ring, var(--steel)); }
@@ -70,7 +70,7 @@ ul.msgs.cleared { opacity: .6; }
 .icon-btn[aria-busy='true'] { cursor: progress; opacity: .7; }
 .icon-btn[disabled] { cursor: not-allowed; }
 
-.body { overflow: auto; padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.body { overflow: auto; scrollbar-gutter: stable; scrollbar-width: thin; padding: 12px 2px 12px 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
 
 /* Item 4: the site's diagram. */
 .diagram { display: grid; justify-items: center; min-width: 0; }
@@ -255,6 +255,14 @@ footer.toolbar .tb-prompt { max-height: 45vh; overflow: auto; }
 .ask .btn[aria-busy='true'] { opacity: .6; cursor: progress; }
 
 .status-line { display: flex; gap: 10px; align-items: center; padding: 7px 12px; border-top: 1px solid var(--line); font: 10.5px/1.3 var(--mono); color: var(--orca-muted-foreground); min-width: 0; }
+
+/* The outer padding is Craftar Graph's: 12px at the sides, 24px with room. The right of the body is less, since the
+   scroll bar's room is kept there. */
+@media (min-width: 520px) {
+  header, footer.toolbar, .status-line { padding-inline: 24px; }
+  .body { padding-inline: 24px 13px; }
+  .pop { right: 22px; }
+}
 
 /* the panel does not move when the person asked for less motion */
 .progress { display: grid; gap: 6px; padding: 8px 2px; font-size: 12.5px; color: var(--orca-card-foreground); }
