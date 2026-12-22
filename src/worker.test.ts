@@ -339,7 +339,7 @@ test('the panel is titled Craftar Sync and keeps its id', () => {
   assert.deepEqual(manifest.contributes.panels.map((p: { id: string; title: string }) => [p.id, p.title]), [['craftar', 'Craftar Sync']])
 })
 
-test('the plugin is named Craftar Sync where Orca shows its name; its ids stay', () => {
+test('the plugin is named Craftar Sync where Orca and the README show its name; its ids stay', () => {
   const manifest = JSON.parse(readFileSync(fileURLToPath(new URL('../orca-plugin.json', import.meta.url)), 'utf8'))
   assert.equal(manifest.id, 'craftar')
   assert.equal(manifest.name, 'Craftar Sync')
@@ -351,11 +351,12 @@ test('the plugin is named Craftar Sync where Orca shows its name; its ids stay',
     { id: 'craftar', text: 'Craftar Sync', icon: 'package', tooltip: 'craftar: reading · click: show or hide the Craftar Sync panel', command: 'craftar.open' },
   ])
   assert.deepEqual(manifest.contributes.settings.map((s: { key: string }) => s.key), ['craftarPath', 'craftarHome', 'intervalMinutes', 'fetch'])
+  assert.equal(readFileSync(fileURLToPath(new URL('../README.md', import.meta.url)), 'utf8').split('\n')[0], '# Craftar Sync')
 })
 
 test('no text the plugin shows still calls its panel "craftar panel"', () => {
   const root = fileURLToPath(new URL('..', import.meta.url))
   const files = ['orca-plugin.json', 'README.md', ...readdirSync(join(root, 'src')).filter((n) => n.endsWith('.ts') && !n.endsWith('.test.ts')).map((n) => join('src', n))]
   assert.ok(files.length > 10)
-  assert.deepEqual(files.filter((f) => /craftar panel|craftar tab|craftar plugin for Orca/.test(readFileSync(join(root, f), 'utf8'))), [])
+  assert.deepEqual(files.filter((f) => /craftar panel|craftar tab|craftar plugin for Orca|Craftar Sync for Orca/.test(readFileSync(join(root, f), 'utf8'))), [])
 })

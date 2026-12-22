@@ -1,4 +1,4 @@
-# Craftar Sync for Orca
+# Craftar Sync
 
 > **Approving this plugin grants it full Node on your machine**: it is a `trusted-worker` plugin, so its worker runs with your
 > user account's access, plus the Orca capabilities it lists (`orca-ide plugin inspect` shows them). `drift promote`, `drift discard`, `git` and `gh` are
