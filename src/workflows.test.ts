@@ -126,6 +126,10 @@ test('release.yml: check refuses a release unless orca-release exists and requir
   const step = check.slice(start, end < 0 ? undefined : end)
   assert.ok(step.includes("        if: steps.tag.outputs.publish == 'true'"))
   assert.ok(step.includes('          GH_TOKEN: ${{ github.token }}'))
+  // Before the step whose output it asks, that output is empty and the reviewer step would be skipped in silence.
+  const tag = check.findIndex((l) => l.trim() === 'id: tag')
+  assert.ok(tag >= 0, 'the check job has the step it asks')
+  assert.ok(start > tag, 'it comes after the step it asks')
   // Exact lines, so the count (reviewers, not rules), the threshold (one or more) and the refusal of a failed read are pinned.
   for (const line of [
     'set -euo pipefail',
