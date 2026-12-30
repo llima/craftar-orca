@@ -141,3 +141,7 @@ test('release.yml: check refuses a release unless orca-release exists and requir
   const perms = check.slice(check.indexOf('    permissions:') + 1).filter((l) => indent(l) === 6 && /^\s+[a-z-]+: (read|write)$/.test(l))
   assert.deepEqual(perms, ['      contents: read', '      actions: read'])
 })
+
+test('release.yml: no step or job goes on after a failure', () => {
+  assert.doesNotMatch(code(read('release.yml')).join('\n'), /continue-on-error/)
+})
