@@ -142,6 +142,8 @@ test('release.yml: check refuses a release unless orca-release exists and requir
   assert.deepEqual(perms, ['      contents: read', '      actions: read'])
 })
 
-test('release.yml: no step or job goes on after a failure', () => {
-  assert.doesNotMatch(code(read('release.yml')).join('\n'), /continue-on-error/)
+test('ci.yml and release.yml: no step or job goes on after a failure', () => {
+  for (const name of ['ci.yml', 'release.yml']) {
+    assert.doesNotMatch(code(read(name)).join('\n'), /continue-on-error/, `${name} has continue-on-error`)
+  }
 })
